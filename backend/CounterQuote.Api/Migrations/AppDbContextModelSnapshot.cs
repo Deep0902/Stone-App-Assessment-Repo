@@ -30,9 +30,25 @@ namespace CounterQuote.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<double>("Depth")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Edge")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Material")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("Sinks")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("Width")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 

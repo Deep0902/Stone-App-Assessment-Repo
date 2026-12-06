@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getJobs } from '../api';
+import { money } from '../quote';
 
 export function JobsPage() {
   const { data: jobs, error } = useQuery({ queryKey: ['jobs'], queryFn: getJobs });
@@ -13,7 +14,7 @@ export function JobsPage() {
       <h1>Jobs</h1>
       <table>
         <thead>
-          <tr><th>#</th><th>Customer</th><th>Material</th></tr>
+          <tr><th>#</th><th>Customer</th><th>Material</th><th>Price</th></tr>
         </thead>
         <tbody>
           {jobs.map((job) => (
@@ -21,6 +22,7 @@ export function JobsPage() {
               <td>{job.id}</td>
               <td><Link to={`/jobs/${job.id}`}>{job.customerName}</Link></td>
               <td>{job.material}</td>
+              <td>{job.price ? money(job.price) : '—'}</td>
             </tr>
           ))}
         </tbody>

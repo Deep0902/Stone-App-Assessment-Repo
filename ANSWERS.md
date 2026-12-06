@@ -1,7 +1,7 @@
 # Answers
 
-- **Name:**
-- **Email** (the one you applied with):
+- **Name:** Deep Rakesh Tank
+- **Email** deeptank09@gmail.com:
 - **Phone** (optional):
 
 A few sentences each is plenty.

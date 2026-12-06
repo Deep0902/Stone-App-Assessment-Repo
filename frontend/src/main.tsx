@@ -7,9 +7,21 @@ import { JobsPage } from './pages/JobsPage';
 import { NewJobPage } from './pages/NewJobPage';
 import './index.css';
 
+// One stable client. Turn off background refetching so the pages don't keep
+// hitting the API on every window focus/reconnect.
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      staleTime: 60_000,
+    },
+  },
+});
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <header className="app-header">
           <Link to="/" className="app-title">Counter Quote</Link>
